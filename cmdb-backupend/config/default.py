@@ -77,9 +77,9 @@ MIDDLEWARE += ()
 # # 在 response 添加 Access-Control-Allow-Credentials, 即允许跨域使用 cookies
 CORS_ALLOW_CREDENTIALS = True
 
-CORS_ALLOWED_ORIGINS = [
-    os.getenv("CORS_ALLOWED_ORIGIN"),   # 允许跨域的域名
-]
+# CORS白名单配置 - 过滤掉None值
+cors_origin = os.getenv("CORS_ALLOWED_ORIGIN")
+CORS_ALLOWED_ORIGINS = [cors_origin] if cors_origin else []
 
 # 默认数据库AUTO字段类型
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
@@ -105,7 +105,7 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]  # noqa
 IS_USE_CELERY = False
 
 # 前后端分离开发配置开关，设置为True时dev和stag环境会自动加载允许跨域的相关选项
-FRONTEND_BACKEND_SEPARATION = False
+FRONTEND_BACKEND_SEPARATION =True
 
 # CELERY 并发数，默认为 2，可以通过环境变量或者 Procfile 设置
 CELERYD_CONCURRENCY = os.getenv("BK_CELERYD_CONCURRENCY", 2)  # noqa
