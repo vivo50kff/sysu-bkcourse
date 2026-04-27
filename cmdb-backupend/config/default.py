@@ -80,6 +80,7 @@ CORS_ALLOW_CREDENTIALS = True
 # CORS白名单，需要配置环境变量，线上需要在开发者中心->应用开发->应用引擎->环境配置中添加环境变量
 # 注意：os.getenv可能返回None，需要过滤掉None值
 cors_origins = [
+    "https://apps1.ce.bktencent.com",       # 线上前端地址
     "http://dev.ce.bktencent.com:5000",     # 本地开发前端地址
     "http://dev.ce.bktencent.com",          # 本地开发前端地址（无端口）
     "http://appdev.ce.bktencent.com",       # 本地开发地址
