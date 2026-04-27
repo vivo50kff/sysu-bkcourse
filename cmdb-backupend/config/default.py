@@ -62,24 +62,19 @@ import home_application
 
 # 请在这里加入你的自定义 APP
 INSTALLED_APPS += (  # noqa
-    "corsheaders",          # 添加这一行，解决CORS跨域资源共享问题
+    # 注意：corsheaders 已在 blueapps 框架中默认包含，无需重复添加
     "home_application",
     "mako_application",
 )
 
-# 跨域中间件
-MIDDLEWARE = ("corsheaders.middleware.CorsMiddleware",) + MIDDLEWARE
+# 跨域中间件（如果框架已包含则无需添加）
+# MIDDLEWARE = ("corsheaders.middleware.CorsMiddleware",) + MIDDLEWARE
 # 自定义中间件
 # 这里的自定义中间件必须放到系统内置中间件后面，因为中间件是顺序执行的，blueapps.middleware.request_provider.RequestProvider会附加用户信息到request中
 MIDDLEWARE += ()
 
-# # TODO：在文档中需要处理CORS与CSRF问题，待跟进README
-# # 在 response 添加 Access-Control-Allow-Credentials, 即允许跨域使用 cookies
-CORS_ALLOW_CREDENTIALS = True
-
-# CORS白名单配置 - 过滤掉None值
-cors_origin = os.getenv("CORS_ALLOWED_ORIGIN")
-CORS_ALLOWED_ORIGINS = [cors_origin] if cors_origin else []
+# CORS配置由框架自动处理（当FRONTEND_BACKEND_SEPARATION=True时）
+# stag.py会自动设置 CORS_ORIGIN_ALLOW_ALL = True
 
 # 默认数据库AUTO字段类型
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
@@ -105,7 +100,7 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]  # noqa
 IS_USE_CELERY = False
 
 # 前后端分离开发配置开关，设置为True时dev和stag环境会自动加载允许跨域的相关选项
-FRONTEND_BACKEND_SEPARATION =True
+FRONTEND_BACKEND_SEPARATION = True
 
 # CELERY 并发数，默认为 2，可以通过环境变量或者 Procfile 设置
 CELERYD_CONCURRENCY = os.getenv("BK_CELERYD_CONCURRENCY", 2)  # noqa
