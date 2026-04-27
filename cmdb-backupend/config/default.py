@@ -77,19 +77,9 @@ MIDDLEWARE += ()
 # # 在 response 添加 Access-Control-Allow-Credentials, 即允许跨域使用 cookies
 CORS_ALLOW_CREDENTIALS = True
 
-# CORS白名单，需要配置环境变量，线上需要在开发者中心->应用开发->应用引擎->环境配置中添加环境变量
-# 注意：os.getenv可能返回None，需要过滤掉None值
-cors_origins = [
-    "https://apps1.ce.bktencent.com",       # 线上前端地址
-    "http://dev.ce.bktencent.com:5000",     # 本地开发前端地址
-    "http://dev.ce.bktencent.com",          # 本地开发前端地址（无端口）
-    "http://appdev.ce.bktencent.com",       # 本地开发地址
+CORS_ALLOWED_ORIGINS = [
+    os.getenv("CORS_ALLOWED_ORIGIN"),   # 允许跨域的域名
 ]
-# 从环境变量获取线上CORS配置，如果存在则添加
-cors_env = os.getenv("CORS_ALLOWED_ORIGIN")
-if cors_env:
-    cors_origins.append(cors_env)
-CORS_ALLOWED_ORIGINS = cors_origins
 
 # 默认数据库AUTO字段类型
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
