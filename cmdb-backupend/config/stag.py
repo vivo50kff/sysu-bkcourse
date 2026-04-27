@@ -35,6 +35,10 @@ if FRONTEND_BACKEND_SEPARATION:
     MIDDLEWARE = ("corsheaders.middleware.CorsMiddleware",) + MIDDLEWARE
     CORS_ORIGIN_ALLOW_ALL = True
     CORS_ALLOW_CREDENTIALS = True
+    # 明确允许前端域名跨域访问
+    CORS_ALLOWED_ORIGINS = [
+        "https://apps1.ce.bktencent.com",  # 线上前端地址
+    ]
 
 # DATABASES.update(
 #     {
