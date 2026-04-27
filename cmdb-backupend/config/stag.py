@@ -38,6 +38,31 @@ if FRONTEND_BACKEND_SEPARATION:
     # 明确允许前端域名跨域访问
     CORS_ALLOWED_ORIGINS = [
         "https://apps1.ce.bktencent.com",  # 线上前端地址
+        "http://apps1.ce.bktencent.com",   # HTTP协议
+        "https://apps.ce.bktencent.com",   # 可能的其他域名
+        "http://apps.ce.bktencent.com",
+    ]
+    # 允许所有请求头
+    CORS_ALLOW_HEADERS = [
+        "content-type",
+        "authorization",
+        "x-csrftoken",
+        "accept",
+        "origin",
+        "user-agent",
+        "dnt",
+        "cache-control",
+        "x-requested-with",
+        "if-modified-since",
+    ]
+    # 允许的方法
+    CORS_ALLOW_METHODS = [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS",
     ]
 
 # DATABASES.update(
