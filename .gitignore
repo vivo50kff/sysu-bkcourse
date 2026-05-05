@@ -264,6 +264,11 @@ logs/
 ~$*.docx
 ~$*.doc
 
+#文档
+*.pdf
+*.docx
+
+
 *.md
 image/
 
