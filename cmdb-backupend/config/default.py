@@ -71,8 +71,8 @@ INSTALLED_APPS += (  # noqa
 # MIDDLEWARE = ("corsheaders.middleware.CorsMiddleware",) + MIDDLEWARE
 # 自定义中间件
 # 这里的自定义中间件必须放到系统内置中间件后面，因为中间件是顺序执行的，blueapps.middleware.request_provider.RequestProvider会附加用户信息到request中
-MIDDLEWARE += ()
 
+MIDDLEWARE += ("core.middleware.RecordUserBehaviorMiddleware",)
 # CORS配置由框架自动处理（当FRONTEND_BACKEND_SEPARATION=True时）
 # stag.py会自动设置 CORS_ORIGIN_ALLOW_ALL = True
 
